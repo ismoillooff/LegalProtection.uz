@@ -1,0 +1,10 @@
+[Unit]
+Description=Run LegalProtection Click reconcile every 2 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=legalprotection-click-reconcile.service
+
+[Install]
+WantedBy=timers.target

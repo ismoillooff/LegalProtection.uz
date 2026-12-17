@@ -1,0 +1,9 @@
+[Unit]
+Description=LegalProtection Click payments reconcile (Merchant API status_by_mti)
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/Project/LegalProtection.uz/Backend
+ExecStart=/root/Project/LegalProtection.uz/Backend/.venv/bin/python manage.py reconcile_click_payments

@@ -1,0 +1,21 @@
+[Unit]
+Description=LegalProtection Frontend (TanStack Start/Nitro)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/legalprotection.uz
+Environment="NODE_ENV=production"
+Environment="HOST=127.0.0.1"
+Environment="PORT=8105"
+EnvironmentFile=-/etc/legalprotection/frontend.env
+ExecStart=/usr/bin/node /var/www/legalprotection.uz/server/index.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

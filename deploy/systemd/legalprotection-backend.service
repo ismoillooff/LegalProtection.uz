@@ -1,0 +1,16 @@
+[Unit]
+Description=LegalProtection Backend (Django/gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=root
+Group=www-data
+WorkingDirectory=/root/Project/LegalProtection.uz/Backend
+ExecStart=/root/Project/LegalProtection.uz/Backend/.venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8104 --timeout 120 config.wsgi:application
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

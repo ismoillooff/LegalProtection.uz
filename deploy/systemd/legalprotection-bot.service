@@ -1,0 +1,15 @@
+[Unit]
+Description=LegalProtection Telegram bot (@LegalsUzBot, long polling)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/Project/LegalProtection.uz/Backend
+ExecStart=/root/Project/LegalProtection.uz/Backend/.venv/bin/python manage.py runbot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
